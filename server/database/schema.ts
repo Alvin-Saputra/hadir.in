@@ -18,7 +18,7 @@ export const users = pgTable('users', {
   name: varchar('name', { length: 100 }).notNull(),
   email: varchar('email', { length: 255 }).unique().notNull(),
   password_hash: varchar('password_hash', { length: 255 }),
-  role: varchar('role', { length: 20 }).default('user').notNull(),
+  role: varchar('role', { length: 20 }).default('user').$type<'user' | 'admin'>().notNull(),
   created_at: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
   updated_at: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
 })
